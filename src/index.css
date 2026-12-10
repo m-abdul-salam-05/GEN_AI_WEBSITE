@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #060807;
+    color: #f4f7f5;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #060807;
+  }
+}
+
+/* Staggered entrance helpers matching the reference choreography */
+.anim-initial {
+  opacity: 0;
+}
+
+.delay-wave {
+  animation: fade-in 1.1s ease-out 0.05s forwards;
+}
+
+.delay-headline-1 {
+  animation: reveal-text 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s forwards;
+}
+
+.delay-headline-2 {
+  animation: reveal-text 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.delay-navbar {
+  animation: fade-down 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+
+.delay-subcopy {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+}
+
+.delay-cta-primary {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.78s forwards;
+}
+
+.delay-badge {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.92s forwards;
+}
+
+.delay-cta-secondary {
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.98s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-initial,
+  .delay-wave,
+  .delay-headline-1,
+  .delay-headline-2,
+  .delay-navbar,
+  .delay-subcopy,
+  .delay-cta-primary,
+  .delay-badge,
+  .delay-cta-secondary {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
